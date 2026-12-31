@@ -471,6 +471,10 @@ input:focus, textarea:focus, select:focus {
   scroll-margin-top: 6rem;
 }
 
+#lisamaksut {
+  scroll-margin-top: 6rem;
+}
+
 #facebook-posts {
   align-items: stretch;
   grid-auto-rows: 1fr;
@@ -1954,7 +1958,7 @@ section {
 }
 
 .home-cta h2 {
-  max-width: 18ch;
+  max-width: 28ch;
   margin-inline: auto;
   color: #fff;
 }
@@ -1963,6 +1967,13 @@ section {
   max-width: 38rem;
   margin: 1.25rem auto 0;
   color: hsla(0deg, 0%, 100%, 0.9);
+}
+
+.home-cta .home-cta__note {
+  max-width: 38rem;
+  margin: 1.5rem auto 0;
+  font-size: var(--text-sm);
+  color: hsla(0deg, 0%, 100%, 0.82);
 }
 
 .home-cta__actions {
