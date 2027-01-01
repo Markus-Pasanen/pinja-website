@@ -282,7 +282,7 @@
       var dialogImage = document.createElement('img');
       dialogImage.className = 'fb-post-dialog-image';
       dialogImage.src = image;
-      dialogImage.alt = '';
+      dialogImage.alt = parts.title || 'Facebook-julkaisun kuva';
       dialogImage.addEventListener('error', function () {
         dialogImage.hidden = true;
       });
