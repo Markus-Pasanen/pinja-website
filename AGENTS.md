@@ -38,6 +38,7 @@ There is no install or build step.
 index.html           Homepage
 palvelut.html        Services overview
 hinnasto.html        Pricing
+yhteistyokumppanit.html Partners and member benefits
 esittely.html        About Pinja
 yhteystiedot.html    Contact + booking form
 maksutavat.html      Payment methods
@@ -47,6 +48,8 @@ kiitos.html          Form thank-you page (reached at /kiitos)
 services/*.html      18 individual service pages
 main.js              Shared site JavaScript
 style.css            Shared stylesheet for every page
+robots.txt           Crawler rules (points to /sitemap.xml)
+sitemap.xml          XML sitemap (all 27 indexable pages)
 dev/server.js        Local static dev server
 public/              Static assets (see `public/` structure below)
 scripts/             Facebook feed generator
@@ -62,11 +65,10 @@ public/
   icons/                     UI SVG icons
   images/brand/              Logo and social share image
   images/facebook/           Downloaded Facebook post images
+  images/partners/           Partner logos
   images/payments/           Payment provider logos
   images/people/             Portrait photography
   images/services/           Service photography
-  robots.txt
-  sitemap.xml
 ```
 
 ## Styling
@@ -155,17 +157,13 @@ repository root. The Web3Forms/hCaptcha notes in `README.md` are stale.
 
 - Every page needs a unique `<title>`, meta description, canonical URL, Open Graph tags, and
   Twitter Card tags. The homepage also has JSON-LD `MedicalBusiness` structured data.
-- Canonicals use clean URLs (e.g. `https://jalkaterapiapinja.fi/esittely`). Production serves
-  root pages at clean URLs as well as `.html`.
-- **Known URL mismatch:** service pages live at `services/<slug>.html` and internal links use
-  that path, but their canonicals and `public/sitemap.xml` entries use `/palvelut/<slug>`,
-  which 404s in production. If you touch this area, fix links, canonicals, and sitemap
-  together instead of copying the mismatch.
-- **SEO files are under `public/`.** `public/sitemap.xml` is served at `/public/sitemap.xml`,
-  not `/sitemap.xml`, and `public/robots.txt` points to the missing root sitemap path. Treat
-  this as a known issue.
-- When adding a page, add it to `public/sitemap.xml`, and update `lastmod` for pages whose
-  content changed.
+- Canonicals use clean URLs (e.g. `https://jalkaterapiapinja.fi/esittely`,
+  `https://jalkaterapiapinja.fi/services/<slug>`). Production serves both root pages and
+  `services/*.html` at clean extensionless URLs as well as `.html`.
+- `robots.txt` and `sitemap.xml` live at the repository root and are served at `/robots.txt`
+  and `/sitemap.xml`.
+- When adding a page, add it to `sitemap.xml`, and update `lastmod` for pages whose content
+  changed.
 - Prices are duplicated in `hinnasto.html` and the matching `services/*.html` page (and
   sometimes in meta descriptions). Update every mention when a price changes.
 - Contact details: 045 103 2606, jalkaterapia.pinja@gmail.com, Kommilan Apteekki,
