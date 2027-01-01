@@ -2575,7 +2575,71 @@ section {
 @media (prefers-reduced-motion: reduce) {
   .site-page .partner-card,
   .site-page .partner-card__logo,
-  .site-page .partner-card__site-link svg {
+  .site-page .partner-card__site-link svg,
+  .site-page .price-row {
     transition: none;
   }
+}
+
+/* Pricing page (hinnasto.html) */
+.site-page .pricing-category-title {
+  margin-bottom: 0;
+  font-size: clamp(1.25rem, 2vw, var(--text-h3));
+  line-height: 1.25;
+}
+
+.site-page .price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--g1);
+  padding: var(--g1) var(--g2);
+  background-color: #fff;
+  border: 1px solid hsla(0deg, 0%, 0%, 0.05);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.site-page a.price-row:hover {
+  border-color: hsla(var(--primary), 0.22);
+  box-shadow: 0 4px 12px -2px rgba(22, 48, 42, 0.1);
+}
+
+.site-page a.price-row:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+.site-page .price-row__info {
+  min-width: 0;
+}
+
+.site-page .price-row__name {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.site-page .price-row__note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: hsl(200, 10%, 38%);
+}
+
+.site-page .price-row__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.site-page .price-row__price {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
