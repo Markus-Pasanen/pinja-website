@@ -467,7 +467,10 @@ input:focus, textarea:focus, select:focus {
   scroll-margin-top: 6rem;
 }
 
-#lymfahoito {
+#jalkaterapia,
+#hieronta,
+#lymfahoito,
+#sokerointi {
   scroll-margin-top: 6rem;
 }
 
@@ -845,7 +848,7 @@ a, button {
 
 .hero-service {
   min-height: 75vh !important;
-  margin-bottom: var(--g3);
+  margin-bottom: var(--g4);
 }
 
 /* Hamburger to X animation */
@@ -2267,4 +2270,13 @@ section {
 
 .site-footer .bg-primary\/10 {
   background-color: hsla(var(--primary), 0.08);
+}
+
+.kanta-mark {
+  margin-inline-start: 0.18em;
+  font-size: 0.58em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: 0.35em;
+  color: hsl(var(--primary));
 }
